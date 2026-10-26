@@ -4,6 +4,7 @@ df_jacks <- read.csv("Data/dfo_chinook_final_final.csv", header = T)
 # Mixed effect % of jacks
 #Check distribution of data
 
+
 range(df_jacks$prop_jacks, na.rm = T) # we need to 'fix some of the 0 and 1s
 # constrain between 0-1
 df_jacks <-
