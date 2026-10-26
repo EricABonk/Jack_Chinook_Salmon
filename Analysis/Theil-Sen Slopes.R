@@ -14,6 +14,7 @@ df_jacks <-
     prop_jacks > 0 & prop_jacks  < 1 ~ prop_jacks,
   ))
 
+
 df_jacks <- df_jacks %>% filter(! year > 2016)
 range(df_jacks$prop_jacks, na.rm = T) # pretty much 0, 1, but just offset a bit
 hist(qlogis(df_jacks$prop_jacks)) # looks OK

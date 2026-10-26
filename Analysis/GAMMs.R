@@ -1,5 +1,6 @@
 # # Chinook Jack Salmon - GAMs
 
+
 #Author(s): Eric Bonk, Reilly O'Connor, Matt Guzzo
 #Version: 2023-06-26
 
