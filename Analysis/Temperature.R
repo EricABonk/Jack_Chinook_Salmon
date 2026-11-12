@@ -308,7 +308,7 @@ sd_sst<-ggplot() +
 
 
 # Map----
-
+library(ggplot2)
 library(RgoogleMaps)  
 library(ggmap)
 register_stadiamaps("7553dafa-48e9-487d-967a-24bd2688b865", write = FALSE)

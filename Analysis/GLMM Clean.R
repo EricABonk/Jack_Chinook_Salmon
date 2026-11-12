@@ -1,4 +1,5 @@
-
+library(tidyverse)
+library(raster)
 df_jacks <- read.csv("Data/dfo_chinook_final_final.csv", header = T)
 
 
@@ -179,6 +180,9 @@ year_c <- as.numeric(
   scale(dat_pr$year, center = TRUE, scale = FALSE)
 )
 dat_pr$year_c <- dat_pr$year - mean(dat_pr$year)
+library(glmmTMB)
+library(MuMIn)
+library(DHARMa)
 model_beta_1 <- glmmTMB(
   prop_jacks ~ year_c+ (1| location),
   data = dat_pr,
@@ -217,6 +221,12 @@ sim_beta <- simulateResiduals(
 )
 
 plot(sim_beta)
+random_effects <- ranef(model_beta_1)$cond$location[, 1]
+qqnorm(
+  random_effects,
+  main = "Normal Q-Q Plot of Location Random Effects"
+)
+qqline(random_effects, col = "red", lwd = 2)
 pred <- expand.grid(
   year_c = seq(
     min(dat_pr$year_c, na.rm = TRUE),
@@ -290,7 +300,12 @@ sim_beta <- simulateResiduals(
 )
 
 plot(sim_beta)
-
+random_effects <- ranef(model_beta_ocean)$cond$location[, 1]
+qqnorm(
+  random_effects,
+  main = "Normal Q-Q Plot of Location Random Effects"
+)
+qqline(random_effects, col = "red", lwd = 2)
 
 pred_years$pred <- predict(
   model_beta_ocean,
@@ -346,6 +361,12 @@ sim_beta <- simulateResiduals(
 )
 
 plot(sim_beta)
+random_effects <- ranef(model_beta_stream)$cond$location[, 1]
+qqnorm(
+  random_effects,
+  main = "Normal Q-Q Plot of Location Random Effects"
+)
+qqline(random_effects, col = "red", lwd = 2)
 
 pred_years$pred <- predict(
   model_beta_stream,
@@ -456,7 +477,12 @@ sim_beta <- simulateResiduals(
 
 # Diagnostic plots
 plot(sim_beta)
-
+random_effects <- ranef(model_nb_jacks)$cond$location[, 1]
+qqnorm(
+  random_effects,
+  main = "Normal Q-Q Plot of Location Random Effects"
+)
+qqline(random_effects, col = "red", lwd = 2)
 pred_years <- data.frame(
   year_c = range(dat_pr$year_c, na.rm = TRUE)
 )
@@ -513,7 +539,12 @@ sim_beta <- simulateResiduals(
 
 # Diagnostic plots
 plot(sim_beta)
-
+random_effects <- ranef( model_nb_adults)$cond$location[, 1]
+qqnorm(
+  random_effects,
+  main = "Normal Q-Q Plot of Location Random Effects"
+)
+qqline(random_effects, col = "red", lwd = 2)
 pred_years <- data.frame(
   year_c = range(dat_pr$year_c, na.rm = TRUE)
 )
@@ -578,6 +609,12 @@ sim_beta <- simulateResiduals(
 
 # Diagnostic plots
 plot(sim_beta)
+random_effects <- ranef( model_nb_total)$cond$location[, 1]
+qqnorm(
+  random_effects,
+  main = "Normal Q-Q Plot of Location Random Effects"
+)
+qqline(random_effects, col = "red", lwd = 2)
 
 pred_years <- data.frame(
   year_c = range(dat_pr$year_c, na.rm = TRUE)
@@ -939,6 +976,14 @@ sim_beta <- simulateResiduals(
 
 plot(sim_beta)
 
+re <- ranef(model_beta_2)$cond$location
+
+qqnorm(
+  re$`(Intercept)`,
+  main = "Normal Q-Q Plot: Random Intercepts"
+)
+
+qqline(re$`(Intercept)`, col = "red", lwd = 2)
 #Plot 
 # Create prediction data
 pred <- expand.grid(
@@ -1135,7 +1180,14 @@ sim_beta <- simulateResiduals(
 )
 
 plot(sim_beta)
+re <- ranef( model_nb_jacks)$cond$location
 
+qqnorm(
+  re$`(Intercept)`,
+  main = "Normal Q-Q Plot: Random Intercepts"
+)
+
+qqline(re$`(Intercept)`, col = "red", lwd = 2)
 #Plot 
 # Create prediction data
 pred <- expand.grid(
@@ -1314,6 +1366,15 @@ sim_beta <- simulateResiduals(
 
 # Diagnostic plots
 plot(sim_beta)
+re <- ranef( model_nb_adults)$cond$location
+
+qqnorm(
+  re$`(Intercept)`,
+  main = "Normal Q-Q Plot: Random Intercepts"
+)
+
+qqline(re$`(Intercept)`, col = "red", lwd = 2)
+
 #Plot 
 # Create prediction data
 pred <- expand.grid(
@@ -1497,6 +1558,17 @@ sim_beta <- simulateResiduals(
 
 # Diagnostic plots
 plot(sim_beta)
+
+re <- ranef( model_nb_total)$cond$location
+
+qqnorm(
+  re$`(Intercept)`,
+  main = "Normal Q-Q Plot: Random Intercepts"
+)
+
+qqline(re$`(Intercept)`, col = "red", lwd = 2)
+
+
 #Plot 
 # Create prediction data
 pred <- expand.grid(
