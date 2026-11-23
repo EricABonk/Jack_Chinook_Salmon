@@ -7,7 +7,7 @@ options(scipen = 99999)
 
 #read in files
 dat<-read_xlsx("data/OUT File Export 20230311_AllStocks.xlsx")
-dat_ind<-read.csv("data/CWT_IndicatorStockInformation.csv")
+dat_ind<-read.csv("data/CWT_Indicator_With_Modified_Lat_and_Lon_2.csv")
 
 #remove any stock that has not had its run year yet
 dat <- dat %>% filter(! run_year > 2019)
